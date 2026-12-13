@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urban Pulse | Fortified millet foods, like home</title>
+<meta name="description" content="Urban Pulse is building fortified millet breakfast and quick foods for busy Indian homes. Made from Karnataka-grown millets and pulses. Launching soon.">
+<meta property="og:title" content="Urban Pulse | Food like home">
+<meta property="og:description" content="Fortified millet breakfasts and quick foods, made the way home cooking is. Launching soon from Ranebennur, Karnataka.">
+<meta property="og:image" content="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff;
+  --peach:#fbe0c3;
+  --peach-soft:#fff4e8;
+  --ink:#1d1410;
+  --ink-2:#5a4a40;
+  --ragi:#6b3a22;
+  --amaranth:#b3224f;
+  --gram:#4f7f2c;
+  --line:#ecdcc9;
+  --max:1120px;
+  --f-display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --f-body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--f-body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amaranth);outline-offset:3px;border-radius:4px}
+.wrap{width:min(var(--max),100% - 32px);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:800;max-width:18ch}
+h3{font-size:1.35rem;font-weight:700;letter-spacing:-.01em}
+p{max-width:62ch}
+section{padding:clamp(56px,9vw,112px) 0}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 0}
+header img{height:52px;width:auto}
+nav{display:flex;gap:6px;align-items:center}
+nav a{text-decoration:none;font-weight:500;font-size:.95rem;padding:8px 12px;border-radius:99px}
+nav a:hover{background:var(--peach-soft)}
+nav a.cta{background:var(--ink);color:#fff}
+nav a.cta:hover{background:var(--amaranth)}
+@media(max-width:760px){nav a:not(.cta){display:none}}
+
+/* hero */
+.hero{padding:clamp(48px,8vw,96px) 0 0;background:linear-gradient(180deg,var(--paper) 0%,var(--paper) 55%,var(--peach-soft) 100%);overflow:hidden}
+.hero h1{font-size:clamp(3rem,10.5vw,8.2rem);font-weight:800;letter-spacing:-.045em;line-height:.92;max-width:11ch}
+.hero .sub{margin-top:28px;font-size:clamp(1.1rem,2vw,1.35rem);color:var(--ink-2);max-width:46ch}
+.hero .actions{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:99px;border:2px solid var(--ink);transition:background .2s,color .2s}
+.btn.solid{background:var(--ink);color:#fff}
+.btn.solid:hover{background:var(--amaranth);border-color:var(--amaranth)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.pulse{margin-top:clamp(40px,7vw,80px);width:100%;height:auto;display:block}
+.pulse .beat{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 2.6s cubic-bezier(.5,0,.2,1) .3s forwards}
+.pulse .grain{opacity:0;animation:pop .5s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pulse .beat{animation:none;stroke-dashoffset:0}.pulse .grain{animation:none;opacity:1}html{scroll-behavior:auto}}
+
+/* problem */
+.problem{background:var(--peach-soft)}
+.problem .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.problem p{margin-top:20px;color:var(--ink-2)}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(6px,1.2vw,12px);max-width:460px}
+.dots i{aspect-ratio:1;border-radius:50%;background:#e9d9c6}
+.dots i.on{background:var(--amaranth)}
+.dots-cap{margin-top:16px;font-weight:600}
+.dots-cap small{display:block;font-weight:400;color:var(--ink-2);font-size:.85rem;margin-top:4px}
+@media(max-width:800px){.problem .grid{grid-template-columns:1fr}}
+
+/* grains */
+.grains .lead{margin-top:18px;color:var(--ink-2)}
+.trio{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
+.trio div{padding:28px 28px 28px 0;border-right:1px solid var(--line)}
+.trio div+div{padding-left:28px}
+.trio div:last-child{border-right:0}
+.swatch{width:44px;height:44px;border-radius:50%;margin-bottom:18px}
+.trio p{margin-top:8px;color:var(--ink-2);font-size:1rem}
+@media(max-width:800px){.trio{grid-template-columns:1fr}.trio div,.trio div+div{padding:24px 0;border-right:0;border-bottom:1px solid var(--line)}}
+
+/* products */
+.products{background:var(--ink);color:#fff}
+.products h2{color:#fff}
+.products .lead{margin-top:18px;color:#d9c9ba}
+.plist{margin-top:48px;display:grid;gap:0}
+.prow{display:grid;grid-template-columns:200px 1fr auto;gap:24px;align-items:baseline;padding:28px 0;border-top:1px solid #4a3a30}
+.prow:last-child{border-bottom:1px solid #4a3a30}
+.prow h3{font-size:clamp(1.5rem,3vw,2.1rem)}
+.prow p{color:#d9c9ba;margin-top:6px;font-size:1rem}
+.tag{font-size:.85rem;font-weight:600;padding:5px 12px;border-radius:99px;white-space:nowrap}
+.tag.first{background:var(--peach);color:var(--ink)}
+.tag.dev{border:1.5px solid #8b7566;color:#e8d8c8}
+.pname{font-family:var(--f-display);font-weight:700;color:var(--peach);font-size:1rem}
+@media(max-width:800px){.prow{grid-template-columns:1fr;gap:8px}}
+
+/* how */
+.how .cols{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px)}
+.how h3{margin-bottom:10px}
+.how p{color:var(--ink-2);font-size:1rem}
+.note{margin-top:48px;padding:22px 26px;background:var(--peach-soft);border-left:5px solid var(--gram);max-width:80ch;font-size:1rem}
+@media(max-width:800px){.how .cols{grid-template-columns:1fr}}
+
+/* roadmap */
+.road{background:var(--peach-soft)}
+.steps{margin-top:48px;list-style:none;padding:0;counter-reset:s;display:grid;gap:0;max-width:760px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;gap:16px;padding:0 0 28px;position:relative}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 1rem var(--f-display);z-index:1}
+.steps li::after{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps strong{font-family:var(--f-display);font-size:1.2rem;display:block}
+.steps span{color:var(--ink-2);font-size:1rem}
+
+/* founder */
+.founder .grid{display:grid;grid-template-columns:300px 1fr;gap:clamp(28px,6vw,72px);align-items:center}
+.founder img{border-radius:20px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.founder p{margin-top:18px;color:var(--ink-2)}
+.founder .role{font-weight:600;color:var(--ink);margin-top:10px}
+@media(max-width:800px){.founder .grid{grid-template-columns:1fr}.founder img{max-width:260px}}
+
+/* contact */
+.contact{background:var(--peach)}
+.contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px)}
+.contact p{margin-top:16px}
+form{display:grid;gap:14px}
+label{font-weight:600;font-size:.95rem;display:grid;gap:6px}
+input,textarea,select{font:inherit;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:110px;resize:vertical}
+button{font:600 1rem var(--f-body);padding:14px 24px;border-radius:99px;border:2px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;justify-self:start}
+button:hover{background:var(--amaranth);border-color:var(--amaranth)}
+.fine{font-size:.85rem;color:var(--ink-2);margin-top:4px}
+@media(max-width:800px){.contact .grid{grid-template-columns:1fr}}
+
+footer{padding:36px 0 48px;font-size:.9rem;color:var(--ink-2)}
+footer .wrap{display:grid;gap:10px}
+footer img{height:44px;width:auto}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#top" aria-label="Urban Pulse home"><img src="assets/logo.jpg" alt="Urban Pulse. Food like home."></a>
+    <nav aria-label="Main">
+      <a href="#why">Why millets</a>
+      <a href="#products">Products</a>
+      <a href="#how">How we make it</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#founder">Founder</a>
+      <a class="cta" href="#contact">Get launch news</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <h1>Food like home.</h1>
+    <p class="sub">Fortified millet breakfasts and quick foods for busy city kitchens. Ready when you are, made with the grains and pulses Karnataka has grown for generations.</p>
+    <div class="actions">
+      <a class="btn solid" href="#contact">Get launch news</a>
+      <a class="btn ghost" href="#products">See what we're making</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <svg class="pulse" viewBox="0 0 1120 150" role="img" aria-label="A heartbeat line that ends in a row of millet grains">
+      <path class="beat" d="M0 100 H300 L330 100 L352 40 L380 140 L408 10 L436 100 H560 C640 100 700 100 760 100"/>
+      <g fill="none">
+        <ellipse class="grain" style="animation-delay:2.4s" cx="800" cy="100" rx="9" ry="12" fill="#6b3a22"/>
+        <ellipse class="grain" style="animation-delay:2.5s" cx="840" cy="100" rx="9" ry="12" fill="#b3224f"/>
+        <ellipse class="grain" style="animation-delay:2.6s" cx="880" cy="100" rx="9" ry="12" fill="#4f7f2c"/>
+        <ellipse class="grain" style="animation-delay:2.7s" cx="920" cy="100" rx="9" ry="12" fill="#6b3a22"/>
+        <ellipse class="grain" style="animation-delay:2.8s" cx="960" cy="100" rx="9" ry="12" fill="#b3224f"/>
+        <ellipse class="grain" style="animation-delay:2.9s" cx="1000" cy="100" rx="9" ry="12" fill="#4f7f2c"/>
+        <ellipse class="grain" style="animation-delay:3.0s" cx="1040" cy="100" rx="9" ry="12" fill="#6b3a22"/>
+        <ellipse class="grain" style="animation-delay:3.1s" cx="1080" cy="100" rx="9" ry="12" fill="#b3224f"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="problem" id="why">
+  <div class="wrap grid">
+    <div>
+      <h2>Most young children in India are short of iron.</h2>
+      <p>According to the National Family Health Survey (NFHS-5), about two in three children aged 6 to 59 months are anaemic. Iron deficiency is the main cause. It affects energy, learning and growth in the years that matter most.</p>
+      <p>Everyday foods often don't close the gap. We think the answer is food families already trust, with the missing nutrients built in.</p>
+    </div>
+    <div>
+      <div class="dots" role="img" aria-label="67 of every 100 dots are filled, showing 67 in 100 children aged 6 to 59 months are anaemic">
+        <script>for(let i=0;i<100;i++)document.write('<i'+(i<67?' class="on"':'')+'></i>')</script>
+      </div>
+      <p class="dots-cap">67 in every 100 children aged 6 to 59 months are anaemic.<small>Source: NFHS-5 (2019–21), India.</small></p>
+    </div>
+  </div>
+</section>
+
+<section class="grains">
+  <div class="wrap">
+    <h2>Three grains. One bowl.</h2>
+    <p class="lead">Our first formulation combines two millet-family grains and a pulse, minimally processed the traditional way, then fortified with essential micronutrients.</p>
+    <div class="trio">
+      <div>
+        <div class="swatch" style="background:var(--ragi)" aria-hidden="true"></div>
+        <h3>Pearl millet</h3>
+        <p>Also called bajra. A hardy, energy-dense grain that grows well in dry regions.</p>
+      </div>
+      <div>
+        <div class="swatch" style="background:var(--amaranth)" aria-hidden="true"></div>
+        <h3>Amaranth</h3>
+        <p>A tiny seed grain, naturally rich in protein and minerals.</p>
+      </div>
+      <div>
+        <div class="swatch" style="background:var(--gram)" aria-hidden="true"></div>
+        <h3>Green gram dal</h3>
+        <p>Moong. Easy to digest, and a familiar first pulse in Indian homes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <div class="wrap">
+    <h2>What we're making.</h2>
+    <p class="lead">Nothing is on sale yet. This is the range we're building, starting with one product.</p>
+    <div class="plist">
+      <div class="prow">
+        <span class="pname">Fortified millet malt</span>
+        <div>
+          <h3>A first food that grows with the child</h3>
+          <p>A pearl millet, amaranth and green gram malt, fortified with essential micronutrients (up to 75% of the daily recommended allowance). Stir it into porridge today, and into dosas, rotis or laddus as the child grows.</p>
+        </div>
+        <span class="tag first">First product</span>
+      </div>
+      <div class="prow">
+        <span class="pname">Ragi dosa batter</span>
+        <div>
+          <h3>Fermented, packed, ready to pour</h3>
+          <p>Fortified ragi batter for crisp weekday dosas, without the soaking, grinding and waiting.</p>
+        </div>
+        <span class="tag dev">In planning</span>
+      </div>
+      <div class="prow">
+        <span class="pname">Millet breakfast cereal</span>
+        <div>
+          <h3>A quick bowl before the school run</h3>
+          <p>A crunchy, fortified millet cereal for mornings with no time to cook.</p>
+        </div>
+        <span class="tag dev">In planning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>Made the way home cooking is.</h2>
+    <div class="cols">
+      <div>
+        <h3>Sourced close to home</h3>
+        <p>We plan to buy millets and pulses from local farmers, farmer producer organisations (FPOs) and trusted suppliers in Karnataka, with every lot traceable back to where it came from.</p>
+      </div>
+      <div>
+        <h3>Processed lightly</h3>
+        <p>Roasting, grinding and mixing, done the traditional way. No malt-drink sugar loading, nothing we wouldn't put in our own kitchen.</p>
+      </div>
+      <div>
+        <h3>Fortified on purpose</h3>
+        <p>Essential micronutrients are added in measured amounts, so one serving does real work towards a child's daily needs.</p>
+      </div>
+    </div>
+    <p class="note"><strong>Early evidence.</strong> A preliminary study of micronutrient-fortified millet malt among infants with cleft conditions showed improvements in body iron stores and growth. It's a first step, and we will keep testing before we scale. Urban Pulse foods are nutrition support, not medicine.</p>
+  </div>
+</section>
+
+<section class="road" id="roadmap">
+  <div class="wrap">
+    <h2>Where we are, and what's next.</h2>
+    <ol class="steps">
+      <li><div><strong>Pilot production</strong><span>Set up small-batch roasting, grinding, mixing and packing.</span></div></li>
+      <li><div><strong>Quality testing and food-safety compliance</strong><span>Lab testing of every batch, and FSSAI registration before anything is sold.</span></div></li>
+      <li><div><strong>Market validation</strong><span>Sampling with parents, and feedback from paediatricians and pharmacists.</span></div></li>
+      <li><div><strong>First sales</strong><span>Through paediatricians, hospitals and pharmacies.</span></div></li>
+      <li><div><strong>Wider reach</strong><span>Retail stores, online platforms, and partnerships with NGOs and government nutrition programmes.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="founder" id="founder">
+  <div class="wrap grid">
+    <img src="assets/founder.jpg" alt="Dr. Kashamma V. Uppin, founder of Urban Pulse">
+    <div>
+      <h2>Built by a nutritionist.</h2>
+      <p class="role">Dr. Kashamma V. Uppin, Founder</p>
+      <p>Kashamma holds an MSc and PhD in Nutrition and has 15 years of experience in the field. Urban Pulse puts that training into everyday food: fortified millet products that fit into how families already cook and eat.</p>
+      <p>The company is based in Ranebennur, Haveri district, Karnataka, and is at the idea and pre-seed stage.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap grid">
+    <div>
+      <h2>Be first to know.</h2>
+      <p>Tell us a little about you and we'll write when we're ready to launch. Pharmacies, clinics, NGOs and farmer groups: we'd like to hear from you too.</p>
+    </div>
+    <form id="f" novalidate>
+      <label>Your name <input name="name" required autocomplete="name"></label>
+      <label>Email <input name="email" type="email" required autocomplete="email"></label>
+      <label>I am a
+        <select name="who">
+          <option>Parent or caregiver</option>
+          <option>Paediatrician or health worker</option>
+          <option>Pharmacy or retailer</option>
+          <option>NGO or programme partner</option>
+          <option>Farmer or FPO</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Message (optional) <textarea name="msg"></textarea></label>
+      <button type="submit">Send by email</button>
+      <p class="fine" id="status" role="status">This opens your email app with the message ready to send.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo.jpg" alt="Urban Pulse">
+    <p>Urban Pulse, Ranebennur, Haveri district, Karnataka 581115. <a href="mailto:uppinkashamma@gmail.com">uppinkashamma@gmail.com</a></p>
+    <p>Urban Pulse is a pre-launch startup and is not yet registered or selling products. Statements here are not medical advice. NFHS-5 figure from the National Family Health Survey, 2019–21.</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target, s=document.getElementById('status');
+  if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)){
+    s.textContent='Enter your name and a valid email address, then send again.';return;
+  }
+  var body='Name: '+f.name.value+'\nEmail: '+f.email.value+'\nI am a: '+f.who.value+'\n\n'+f.msg.value;
+  location.href='mailto:uppinkashamma@gmail.com?subject='+encodeURIComponent('Urban Pulse launch news')+'&body='+encodeURIComponent(body);
+  s.textContent='Your email app should now be open. Press send there to finish.';
+});
+</script>
+</body>
+</html>
