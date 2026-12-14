@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urban Pulse | Fortified millet breakfasts from Karnataka</title>
+<meta name="description" content="Meet Urban Pulse, a Karnataka food venture developing fortified millet malt, ragi dosa batter and cereal to make diverse breakfasts easier across Bharat.">
+<style>
+@font-face{font-family:Fraunces;src:url(assets/display.ttf);font-weight:900;font-display:swap}
+@font-face{font-family:DM;src:url(assets/sans.ttf);font-display:swap}
+@font-face{font-family:DM;src:url(assets/bold.ttf);font-weight:700;font-display:swap}
+:root{--ink:#341543;--purple:#7433a2;--cream:#fff9ed;--gold:#ffcb47;--lilac:#e5d4fb;--rule:#421d5035}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:18px/1.55 DM,Arial,sans-serif}
+.wrap{width:min(88%,1240px);margin:auto}
+a{color:inherit;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3,.logo,.big,.sticker{font:900 1em/1 Fraunces,Georgia,serif;letter-spacing:-.05em;margin:0;text-wrap:balance}
+h1{font-size:clamp(60px,7.45vw,108px);line-height:.97}
+h2{font-size:clamp(38px,4.6vw,70px);line-height:1.03;max-width:19ch}
+h3{font-size:clamp(24px,2.15vw,34px);letter-spacing:-.035em;line-height:1.1}
+p{max-width:58ch;margin:1em 0 0}
+header{border-bottom:1px solid var(--rule)}
+header .wrap,nav,.logo,.actions,.bar .wrap,.choices{display:flex;align-items:center}
+header .wrap,.bar .wrap{justify-content:space-between}
+header .wrap{height:88px}
+.logo{font-size:32px;gap:9px}
+.logo svg{width:36px;height:42px}
+nav{gap:clamp(18px,2.6vw,44px)}
+header a,.btn,.logo{text-decoration:none}
+nav a:hover,.link:hover{color:var(--purple);text-decoration:underline}
+nav,.btn,button,.link{font:700 16px DM,Arial,sans-serif}
+.btn,button{cursor:pointer;border-radius:50px;padding:16px 25px;border:0;color:white;background:var(--ink);display:inline-flex;gap:19px;align-items:center;justify-content:center;transition:background .2s}
+.btn:hover,button:hover{background:var(--purple)}
+header .btn{padding:13px 22px}
+.menu{display:none}
+.hero,.split{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+.hero{gap:3%;padding:clamp(42px,4.6vw,76px) 0}
+.hero p{font-size:clamp(18px,1.52vw,23px);max-width:40ch;margin:1.25em 0 1.65em}
+.eye,.tag{display:block;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.13em;color:var(--purple);margin-bottom:20px}
+.hero .eye{display:flex;gap:11px;align-items:center}
+.hero .eye:before{content:"";width:30px;height:3px;background:currentColor}
+h1 span{color:var(--purple)}
+.actions{gap:25px;flex-wrap:wrap}
+.link{display:inline-block}
+figure{margin:0;position:relative}
+figure img{width:100%;display:block;aspect-ratio:1;object-fit:cover;border-radius:9%}
+figcaption{position:absolute;bottom:3%;right:5%;font-size:12px;padding:3px 10px;background:#fff9ede6;border-radius:20px}
+.sticker{position:absolute;right:-5%;top:5%;width:25%;aspect-ratio:1;display:grid;place-content:center;text-align:center;transform:rotate(13deg);font-size:clamp(21px,2.05vw,32px);background:var(--gold);clip-path:polygon(100.00% 50.00%,94.14% 58.78%,96.19% 69.13%,87.42% 75.00%,85.36% 85.36%,75.00% 87.42%,69.13% 96.19%,58.78% 94.14%,50.00% 100.00%,41.22% 94.14%,30.87% 96.19%,25.00% 87.42%,14.64% 85.36%,12.58% 75.00%,3.81% 69.13%,5.86% 58.78%,0.00% 50.00%,5.86% 41.22%,3.81% 30.87%,12.58% 25.00%,14.64% 14.64%,25.00% 12.58%,30.87% 3.81%,41.22% 5.86%,50.00% 0.00%,58.78% 5.86%,69.13% 3.81%,75.00% 12.58%,85.36% 14.64%,87.42% 25.00%,96.19% 30.87%,94.14% 41.22%)}
+.bar{background:var(--ink);color:var(--cream);padding:23px 0;font:900 clamp(17px,1.8vw,27px) Fraunces,serif;letter-spacing:-.025em}
+.bar b{color:var(--gold);font:normal 28px/1 Arial}
+section{padding:clamp(64px,7vw,115px) 0}
+.range{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:18px;margin-top:40px}
+article,.demo{border-radius:26px;padding:clamp(22px,2.4vw,38px)}
+article{background:#ffe2bb}
+article:first-child,.lav{background:var(--lilac)}
+article:last-child{background:#dbe6be}
+article p,.demo p,details p{font-size:17px}
+article svg{display:block;width:108px;height:84px;margin:0 0 32px}
+.tag{font-size:12px;color:inherit;margin-bottom:12px}
+.demo{margin-top:20px;border:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:26px}
+.choices{gap:7px;flex-wrap:wrap;margin-top:18px}
+.choices button{background:transparent;color:inherit;border:1px solid;padding:10px 17px}
+.choices button[aria-pressed=true],.choices button:hover{background:var(--ink);color:white}
+.demo p{margin:0}
+details{border-bottom:1px solid var(--rule);padding:21px 0}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;font-size:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font:26px/1 DM}
+details[open] summary:after{content:'−'}
+small,.fine,footer{font-size:14px}
+.dark,.dark .eye,footer{background:var(--ink);color:var(--cream)}
+.dark .eye,.big,footer .logo{color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:50px 0 32px}
+.stats div{border-top:1px solid #ffffff60;padding-top:20px}
+.big{display:block;font-size:clamp(44px,5vw,76px);margin-bottom:14px}
+.stats strong{display:block;margin-bottom:10px}
+.steps{counter-reset:step}
+.steps div{position:relative;padding:20px 0 20px 64px;border-bottom:1px solid var(--rule)}
+.steps div:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:18px;background:var(--gold);width:44px;line-height:44px;text-align:center;border-radius:50%;font-weight:bold}
+.steps p{margin-top:6px;font-size:17px}
+.goals{border-top:1px solid var(--rule);margin-top:65px;padding-top:56px}
+#founder{background:#ffebbf}
+#founder .split{grid-template-columns:35% 1fr}
+#founder img{width:100%;border-radius:50% 50% 18px 18px}
+form{display:grid;gap:13px}
+label{font-size:15px;font-weight:bold}
+input,textarea,select{display:block;width:100%;padding:12px;border-radius:10px;border:1px solid #927b9c;font:16px DM;color:inherit;background:var(--cream);margin-top:4px}
+textarea{resize:vertical}
+form p{margin:0}
+footer{padding:45px 0}
+footer p{max-width:none}
+@media(max-width:1000px){
+nav{gap:16px}nav a{font-size:14px}.wrap{width:90%}.logo{font-size:26px}.actions{gap:14px}.hero .btn{padding:14px 16px;gap:10px}.range{gap:10px}
+}
+@media(max-width:860px){
+header .wrap{height:72px}.menu{display:block;padding:10px 18px}header .btn{display:none}nav{display:none;position:absolute;z-index:5;top:72px;left:0;background:var(--cream);width:100%;padding:20px 5%;box-shadow:0 14px 15px #34154312}
+nav.open{display:grid}nav a{font-size:18px;padding:5px 0}
+.hero,.split,#founder .split,.demo,.range{grid-template-columns:1fr;gap:32px}
+.hero,.split,.range,.demo{max-width:610px;margin-inline:auto}
+.hero{padding:42px 0}.hero p{margin:18px 0 24px}.hero .eye{font-size:11px;margin-bottom:16px}
+h1{font-size:clamp(50px,13.6vw,86px)}figure{width:94%;margin:auto}.sticker{font-size:clamp(18px,4.9vw,30px)}
+.bar .wrap,.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}.bar b{display:none}.bar{text-align:center}
+.range{gap:14px}article svg{width:85px;height:65px;margin-bottom:18px}.stats{font-size:16px}
+#founder img{max-width:300px}.actions{gap:18px}.link,.hero .btn{font-size:15px}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<a href="#top" class="logo"><svg viewBox="0 0 40 46" aria-hidden="true" fill="#7433a2"><path d="M20 19Q6 8 20 0Q34 8 20 19M18 31Q0 31 1 14Q18 14 18 31M22 31Q40 31 39 14Q22 14 22 31M19 45Q2 45 1 31Q18 31 19 45M21 45Q38 45 39 31Q22 31 21 45"/></svg>Urban Pulse</a>
+<button class="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+<nav id="nav"><a href="#products">Our foods</a><a href="#how">Why malt?</a><a href="#why">Our mission</a><a href="#founder">Founder</a></nav>
+<a class="btn" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+</div></header>
+<main>
+<div class="wrap hero">
+<div><div class="eye">Karnataka, Bharat · In development</div>
+<h1>Old grains.<br><span>New gains.</span></h1>
+<p>We’re turning Karnataka’s millets and pulses into fortified breakfasts, starting with one malt mix for porridge, dosas and rotis.</p>
+<div class="actions"><a class="btn" href="#products">Explore our foods <span aria-hidden="true">↓</span></a><a class="link" href="#why">Our mission ↓</a></div></div>
+<figure><img src="assets/malt.webp" alt="Concept pouch of Urban Pulse fortified millet malt beside a bowl of porridge" fetchpriority="high"><div class="sticker">Feel the<br>Pulse!</div><figcaption>Packaging concept</figcaption></figure>
+</div>
+<div class="bar"><div class="wrap"><b aria-hidden="true">✳</b>Pearl millet<b aria-hidden="true">✳</b>Amaranth<b aria-hidden="true">✳</b>Green gram<b aria-hidden="true">✳</b>Finger millet<b aria-hidden="true">✳</b></div></div>
+<section id="products"><div class="wrap">
+<span class="eye">Our foods · Pre-launch</span><h2>What’s for breakfast?</h2>
+<div class="range">
+<article><svg viewBox="0 0 110 85" aria-hidden="true" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" fill="#ffcb47"><path d="M20 28L25 6H85L90 28V78H20Z"/><path d="M24 15H86M21 28H89M55 69V42" fill="none"/><path fill="#7433a2" d="M55 58Q31 58 35 39Q55 39 55 58M55 63Q78 63 75 45Q55 45 55 63"/></svg>
+<span class="tag">First release planned</span><h3>Fortified millet malt</h3><p>Pearl millet (bajra), amaranth and green gram (moong) in one blend. We’re developing a mix that works in both sweet and savoury dishes.</p></article>
+<article><svg viewBox="0 0 110 85" aria-hidden="true" stroke="currentColor" stroke-width="3.5" fill="#fff9ed"><ellipse cx="55" cy="52" rx="52" ry="25"/><path d="M9 49L74 10Q100 6 100 32L37 69Q12 76 9 49Z" fill="#ffb044"/><path d="M10 49Q40 35 37 69M25 52L31 58M64 28L79 19" fill="none"/></svg>
+<span class="tag">On the drawing board</span><h3>Ragi dosa batter</h3><p>A pack of fermented, fortified finger millet batter for crisp dosas on busy mornings. Heat the tawa and skip the overnight prep.</p></article>
+<article><svg viewBox="0 0 110 85" aria-hidden="true" stroke="currentColor" stroke-width="3.5" fill="#ffcb47"><path d="M62 41L94 5Q102 3 102 13L74 47Z" fill="#fff9ed"/><circle cx="28" cy="38" r="12"/><circle cx="46" cy="33" r="12"/><circle cx="63" cy="39" r="14"/><circle cx="82" cy="37" r="9"/><path d="M6 39H104Q97 78 55 78Q13 78 6 39Z" fill="#e5d4fb"/><path d="M9 51H100"/></svg>
+<span class="tag">On the drawing board</span><h3>Millet cereal</h3><p>A crunchy, fortified breakfast cereal for mornings when the stove stays off. Pair it with curd and whatever fruit is in season.</p></article>
+</div>
+<div class="demo"><div><h3>One malt mix, three ways.</h3><div class="choices" role="group" aria-label="Serving ideas"><button aria-pressed="true">Porridge</button><button aria-pressed="false">Dosa</button><button aria-pressed="false">Roti</button></div></div>
+<p aria-live="polite" id="idea">For a warm bowl, cook the malt into porridge. Finish with sliced banana and a pinch of cardamom.</p></div>
+</div></section>
+<section class="lav" id="how"><div class="wrap split">
+<div><span class="eye">The food science</span><h2>Why start with malt?</h2><p>Thick porridge often gets thinned with water. That makes it easier to spoon, but it also means less energy per spoonful. Malting offers another way to change the texture.</p></div>
+<div><details open><summary>What happens when grain sprouts?</summary><p>As grain germinates, enzymes called amylases break starch into smaller pieces. With the right processing, porridge can stay spoonable with less added water. That can help people who can only eat small portions get more energy from each bite.</p><p><small><a href="https://www.fao.org/4/M2769E/M2769E00.htm">Read the FAO research on malting and energy density ↗</a></small></p></details>
+<details><summary>What does fortification add?</summary><p>Fortification adds measured amounts of vitamins or minerals. We plan to test which nutrients the blend needs and how much remains after cooking. The final formulation and serving size are still under development.</p></details>
+<details><summary>Can one food prevent malnutrition?</summary><p>No single mix can meet every nutritional need. A fortified food can help fill specific gaps in a varied diet. We haven’t tested the health effects of Urban Pulse products.</p></details></div></div></section>
+<section class="dark" id="why"><div class="wrap"><span class="eye">Our mission · Bharat</span><h2>What reaches the plate?</h2><p>We want more families across Bharat to eat a wider variety of grains and pulses each week. The National Family Health Survey shows why the quality of everyday meals deserves attention.</p>
+<div class="stats">
+<div><strong>Adequate diet</strong><span class="big">15.3%</span>of children aged 6–23 months met the survey’s feeding criteria.</div>
+<div><strong>Stunting</strong><span class="big">29.3%</span>of children under five had low height for their age.</div>
+<div><strong>Wasting</strong><span class="big">19.0%</span>of children under five had low weight for their height.</div>
+<div><strong>Underweight</strong><span class="big">31.8%</span>of children under five had low weight for their age.</div>
+</div>
+<small><a href="https://nhm.gov.in/New-Update-2025-26/NFHS-6-factsheet.pdf#page=27">NFHS-6, 2023–24 · National fact sheet, indicators 68–72 ↗</a> &nbsp; The measures overlap and should not be added together.</small></div></section>
+<section><div class="wrap">
+<div class="split"><div><span class="eye">Nutrition equity</span><h2>One size doesn’t fit all.</h2><p>Equal portions can leave very different needs unmet. A child may need a softer texture, a shift worker may have minutes to cook, and a family on a tight budget needs a price that works every week.</p><p>We’ll ask families what they can afford per serving, which foods they already cook and how they prefer to learn a recipe.</p></div>
+<div class="steps"><span class="eye">Our social and behaviour change plan</span>
+<div><h3>Start with a familiar meal.</h3><p>At community cooking sessions, we’ll invite families to bring a favourite recipe and try a millet variation together.</p></div>
+<div><h3>Make it easy to repeat.</h3><p>Picture guides and short local-language videos linked by a pack QR code will show the same steps at home.</p></div>
+<div><h3>Find out what stuck.</h3><p>We’ll ask which dishes families made again, how often they ate millets and what got in the way. Their answers will guide changes to flavour, price and pack size.</p></div></div></div>
+<div class="split goals"><div><span class="eye">UN Sustainable Development Goals</span><h2>From farm to breakfast.</h2><p>Our primary goal is Zero Hunger. These are the commitments we plan to test as we grow.</p></div>
+<div>
+<details open><summary>02 &nbsp; Zero Hunger</summary><p>Compare cost per serving with familiar breakfasts and track whether families add more variety to meals. This supports <a href="https://sdgs.un.org/goals/goal2">Target 2.2 on malnutrition</a>.</p></details>
+<details><summary>03 &nbsp; Good Health and Well-being</summary><p>Work with nutrition professionals to explain how fortified foods fit into a balanced diet.</p></details>
+<details><summary>08 &nbsp; Decent Work and Economic Growth</summary><p>Explore purchasing agreements with Karnataka farmer groups and paid roles in local processing and packing.</p></details>
+<details><summary>12 &nbsp; Responsible Consumption and Production</summary><p>Measure grain lost during processing and compare packaging waste across pack sizes.</p></details>
+<details><summary>13 &nbsp; Climate Action</summary><p>Work with growers to understand local growing conditions and assess the footprint of sourcing and processing before making climate claims.</p></details></div>
+</div></div></section>
+<section id="founder"><div class="wrap split"><img src="assets/founder.jpg" alt="Dr. Kashamma V. Uppin" loading="lazy">
+<div><span class="eye">Meet the founder</span><h2>Dr. Kashamma V. Uppin</h2><p>With an MSc and PhD in Nutrition and 15 years in the field, Kashamma is building Urban Pulse in Ranebennur, Karnataka. Her starting question is simple. How do we make a millet breakfast easy enough to cook again next week?</p>
+<details id="roadmap"><summary>What comes next?</summary><p>Urban Pulse is at the pre-seed stage. We plan to source locally, make small pilot batches, test nutrient content and food safety, and gather feedback from families and nutrition professionals. Sales will wait until testing and required food registrations are complete.</p></details></div></div></section>
+<section id="contact" class="lav"><div class="wrap split"><div><span class="eye">Get in touch</span><h2>What’s on your breakfast table?</h2><p>Tell us what you cook, ask for launch news or propose a pilot. We’d like to hear from families, farmers, nutrition professionals and community organisations.</p><p><a href="mailto:uppinkashamma@gmail.com">uppinkashamma@gmail.com</a></p></div>
+<form id="f" novalidate>
+      <label>Your name <input name="name" required autocomplete="name"></label>
+      <label>Email <input name="email" type="email" required autocomplete="email"></label>
+      <label>I am a
+        <select name="who">
+          <option>Parent or caregiver</option>
+          <option>Paediatrician or health worker</option>
+          <option>Pharmacy or retailer</option>
+          <option>NGO or programme partner</option>
+          <option>Farmer or FPO</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Message (optional) <textarea name="msg"></textarea></label>
+      <button type="submit">Send by email</button>
+      <p class="fine" id="status" role="status">This opens your email app with the message ready to send.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><a class="logo" href="#top">Urban Pulse ↑</a>
+<p>Ranebennur, Haveri district, Karnataka 581115 · Bharat</p>
+<p>Urban Pulse is a pre-launch venture awaiting registration. All products and packaging shown are concepts. No products are currently for sale.</p></div></footer>
+<script>
+const menu=document.querySelector('.menu'),nav=document.querySelector('nav');
+function toggleNav(open){
+  nav.classList.toggle('open',open);
+  menu.setAttribute('aria-expanded',String(open));
+  menu.textContent=open?'Close':'Menu';
+}
+menu.onclick=()=>toggleNav(!nav.classList.contains('open'));
+nav.onclick=()=>toggleNav(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggleNav(false);menu.focus()}});
+const ideas=[document.querySelector('#idea').textContent,'For a savoury breakfast, whisk the malt into your usual dosa batter. Spread thinly on a hot tawa, cook until crisp and serve with chutney.','For a lunchbox roti, blend the malt with atta before kneading. Roll and cook on a tawa, then wrap around a favourite vegetable filling.'];
+const buttons=document.querySelectorAll('.choices button');
+buttons.forEach((b,i)=>b.onclick=()=>{
+  buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===b)));
+  document.querySelector('#idea').textContent=ideas[i];
+});
+
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target, s=document.getElementById('status');
+  if(!f.elements.namedItem('name').value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)){
+    s.textContent='Enter your name and a valid email address, then send again.';return;
+  }
+  var body='Name: '+f.elements.namedItem('name').value+'\nEmail: '+f.email.value+'\nI am a: '+f.who.value+'\n\n'+f.msg.value;
+  location.href='mailto:uppinkashamma@gmail.com?subject='+encodeURIComponent('Urban Pulse enquiry')+'&body='+encodeURIComponent(body);
+  s.textContent='Your email app should now be open. Press send there to finish.';
+});
+</script>
+</body>
+</html>
