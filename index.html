@@ -8,21 +8,21 @@
 @font-face{font-family:DM;src:url(assets/sans.ttf);font-display:swap}
 @font-face{font-family:DM;src:url(assets/bold.ttf);font-weight:700;font-display:swap}
 @font-face{font-family:Fraunces;src:url(assets/display.ttf);font-weight:900;font-display:swap}
-:root{--paper:#fffcf7;--ink:#17130e;--green:#415420;--peach:#ffddbb;--rule:#e9dacc;--header:100px}
+:root{--paper:#fffcf7;--ink:#17130e;--green:#415420;--peach:#ffddbb;--rule:#e9dacc;--clay:#b5521b;--amber:#e9a365;--bar:84px;--gap:16px;--header:calc(var(--bar) + var(--gap))}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.5 DM,Arial,sans-serif}
+body{display:flow-root;margin:0;background:var(--paper);color:var(--ink);font:18px/1.5 DM,Arial,sans-serif}
 .wrap{width:min(87%,1280px);margin:auto}
-header{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--rule)}
-header .wrap,nav{display:flex;align-items:center;justify-content:space-between}
-header .wrap{height:var(--header)}
-.brand{display:block;width:167px;mix-blend-mode:multiply}
+header{position:sticky;top:var(--gap);z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:min(94%,1360px);height:var(--bar);margin:var(--gap) auto 0;padding:0 18px;background:var(--paper);border:1px solid var(--rule);border-radius:calc(var(--bar) / 2);box-shadow:0 10px 30px rgba(96,60,28,.13)}
+.brand{display:block;width:134px;mix-blend-mode:multiply}
 .brand img{width:100%;display:block}
-nav{gap:clamp(24px,4vw,72px)}
+nav{display:flex;align-items:center;gap:clamp(24px,4vw,64px)}
 a{color:inherit;text-decoration:none;font-weight:700;font-size:17px}
-nav a:hover,nav a[aria-current]{color:var(--green);text-decoration:underline;text-decoration-color:#e9a365;text-decoration-thickness:3px;text-underline-offset:8px}
+nav a:hover,nav a[aria-current]{color:var(--green);text-decoration:underline;text-decoration-color:var(--amber);text-decoration-thickness:3px;text-underline-offset:8px}
 a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:4px}
-button{display:none}
-.hero{min-height:calc(100svh - var(--header) - 1px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding-block:5vw}
+.cta{justify-self:end;padding:12px 24px;border-radius:30px;background:var(--clay);color:#fff;white-space:nowrap;transition:background .2s}
+.cta:hover{background:#93400f}
+.menu{display:none}
+.hero{min-height:calc(100svh - var(--header));display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding-block:5vw}
 .visual{aspect-ratio:1;border-radius:9%;background:linear-gradient(145deg,#fff1e3,#ffdebd);display:grid;place-items:center;color:#ae7248}
 .visual svg{width:10%;opacity:.55}
 .copy{display:grid;gap:clamp(12px,1.4vw,23px)}
@@ -31,23 +31,74 @@ button{display:none}
 .copy i:nth-child(n+3){height:clamp(10px,1.1vw,18px);background:#f3eadf}
 .copy i:nth-child(3){margin-top:3%}
 .copy i:last-child{width:55%}
-section{border-top:1px solid var(--rule);scroll-margin-top:var(--header);padding-block:clamp(60px,7vw,112px)}
+section{border-top:1px solid var(--rule);scroll-margin-top:calc(var(--header) / 2);padding-block:clamp(60px,7vw,112px)}
 h2,h3{font:900 clamp(38px,5vw,76px)/1.1 Fraunces,Georgia,serif;letter-spacing:-.045em;margin:0}
 h3{font-size:clamp(27px,3vw,42px);color:var(--green)}
 p{margin:16px 0 0;color:#685749}
 #fortification{background:#ffedda}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:50px}
-.about>div{border-top:1px solid var(--rule);padding-top:26px}
-ul{padding-left:22px;line-height:1.9}
-li::marker{color:var(--green)}
+#contact{background:#ffedda}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(32px,6vw,96px);align-items:start}
+.intro p{margin-top:8px;max-width:36em;font-size:clamp(18px,1.5vw,21px);line-height:1.65;color:var(--ink)}
+.label{margin:0;font-weight:700;color:var(--clay)}
+.intro+.label{margin-top:clamp(40px,4.5vw,64px)}
+.range{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--rule)}
+.range li{display:grid;grid-template-columns:1.1fr .9fr 2fr;gap:8px 32px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--rule)}
+.range h3{font-size:clamp(25px,2.4vw,34px)}
+.range p{margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,64px);margin:clamp(40px,4.5vw,64px) 0 0}
+.stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding-top:22px;border-top:3px solid var(--amber)}
+.stats dd{margin:0 0 10px;font:900 clamp(46px,5.4vw,80px)/1 Fraunces,Georgia,serif;letter-spacing:-.045em;color:var(--clay)}
+.stats dt{max-width:17em}
+.source{margin-top:24px;font-size:15px}
+.approach{margin-top:clamp(44px,5vw,72px)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(32px,6vw,96px);align-items:start}
+.contact h2{margin-top:12px;font-size:clamp(38px,4.6vw,66px)}
+.email{color:var(--green);text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+form{display:grid;gap:16px}
+label{font-size:16px;font-weight:700}
+input,select,textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid #9a7f69;border-radius:12px;background:var(--paper);color:inherit;font:17px/1.4 DM,Arial,sans-serif}
+textarea{resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--green);outline-offset:1px}
+form .cta{justify-self:start;border:0;font:700 17px DM,Arial,sans-serif;cursor:pointer}
+form p{margin:0;font-size:15px}
+.mission{margin-top:clamp(40px,4.5vw,64px)}
+.mission h3 span{color:var(--ink)}
+.tabs{display:flex;justify-content:space-between;gap:24px;margin-top:22px;border-bottom:1px solid var(--rule)}
+.tabs button{position:relative;padding:8px 0 20px;border:0;background:none;color:var(--ink);font:900 clamp(18px,2.3vw,31px)/1.2 Fraunces,Georgia,serif;letter-spacing:-.025em;text-align:left;cursor:pointer;transition:color .2s}
+.tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:4px;border-radius:4px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.tabs button:hover,.tabs [aria-selected=true]{color:var(--green)}
+.tabs [aria-selected=true]::after{transform:none}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);padding-top:34px;animation:rise .24s ease-out}
+.panel[hidden]{display:none}
+.panel p{margin-top:20px;max-width:34em;font-size:clamp(18px,1.5vw,21px);line-height:1.65;color:var(--ink)}
+.panel figure{position:relative;margin:0;aspect-ratio:10/7;overflow:hidden;border-radius:24px}
+.panel figure>svg,.panel figure>img{display:block;width:100%;height:100%;object-fit:cover}
+.panel figcaption{position:absolute;left:0;right:0;bottom:0;padding:70px 34px 30px;background:linear-gradient(transparent,rgba(23,19,14,.72));color:#fff;font:900 clamp(25px,2.7vw,38px)/1.15 Fraunces,Georgia,serif;letter-spacing:-.03em}
+.panel figcaption::after{content:"";display:block;width:32px;height:3px;margin-top:14px;background:var(--amber)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.founder{margin-top:clamp(48px,6vw,88px);padding-top:32px;border-top:1px solid var(--rule)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:740px){
- :root{--header:78px}
- .brand{width:130px}
- button{display:block;font:700 16px DM,Arial,sans-serif;border:none;color:white;background:var(--green);padding:10px 20px;border-radius:30px}
- nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:20px 6.5% 32px;border-bottom:1px solid var(--rule)}
+@media(max-width:860px){
+ :root{--bar:68px;--gap:12px}
+ header{grid-template-columns:1fr auto auto;gap:8px;padding:0 12px 0 16px}
+ .brand{width:104px}
+ .cta{padding:10px 18px;font-size:16px}
+ .menu{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+ .menu svg{width:24px}
+ .menu[aria-expanded=false] .x,.menu[aria-expanded=true] .bars{display:none}
+ nav{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;gap:20px;background:var(--paper);padding:24px 26px 28px;border:1px solid var(--rule);border-radius:26px;box-shadow:0 10px 30px rgba(96,60,28,.13)}
  nav.open{display:grid}
- .hero,.about{grid-template-columns:1fr;gap:36px}
+}
+@media(max-width:350px){header{gap:2px;padding:0 6px 0 12px}.brand{width:92px}.cta{padding:10px 14px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+@media(max-width:740px){
+ .tabs{display:grid;grid-template-columns:1fr;gap:0;border:0}
+ .tabs button{padding:13px 0;border-bottom:1px solid var(--rule);font-size:22px}
+ .panel{grid-template-columns:1fr;gap:26px;padding-top:8px}
+ .panel figcaption{padding:60px 22px 20px;font-size:22px}
+ .intro,.range li,.stats,.contact{grid-template-columns:1fr}
+ .range li{gap:6px}
+ .hero{grid-template-columns:1fr;gap:36px}
  .hero{padding-block:42px;align-content:center}
  .visual{width:min(100%,430px);justify-self:center}
 }
@@ -55,15 +106,16 @@ li::marker{color:var(--green)}
 </head>
 <body id="home">
 <header>
-  <div class="wrap">
-    <a class="brand" href="#home"><img src="assets/logo.webp" width="703" height="420" style="height:auto" alt="Urban Pulse — Food like home!"></a>
-    <button aria-expanded="false" aria-controls="navigation">Menu</button>
-    <nav id="navigation" aria-label="Main">
-      <a href="#foods">Our foods</a>
-      <a href="#fortification">Why fortification?</a>
-      <a href="#about">About us</a>
-    </nav>
-  </div>
+  <a class="brand" href="#home"><img src="assets/logo.webp" width="703" height="420" style="height:auto" alt="Urban Pulse &mdash; Food like home!"></a>
+  <nav id="navigation" aria-label="Main">
+    <a href="#foods">Our foods</a>
+    <a href="#fortification">Why fortification?</a>
+    <a href="#about">About us</a>
+  </nav>
+  <a class="cta" href="#contact">Get in touch</a>
+  <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navigation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="x" d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
 </header>
 <main>
   <h1 class="sr">Urban Pulse</h1>
@@ -74,26 +126,132 @@ li::marker{color:var(--green)}
       <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="6" width="40" height="36" rx="6"/><circle cx="16" cy="17" r="4"/><path d="M4 35l11-10 7 6 10-12 12 14"/></svg>
     </div>
   </div>
-  <section id="foods"><div class="wrap"><h2>Our foods</h2><p>Coming soon.</p></div></section>
-  <section id="fortification"><div class="wrap"><h2>Why fortification?</h2><p>Coming soon.</p></div></section>
+  <!-- Temporary text from Urban Pulse.doc: Our foods and Why fortification? -->
+  <section id="foods">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Our foods</h2>
+        <p>We’re bringing the goodness of Karnataka’s traditional millets and pulses into convenient, thoughtfully fortified foods for modern families. Our flagship is a fortified millet malt: one mix that can become porridge, dosa, pancakes or a savoury breakfast.</p>
+      </div>
+      <p class="label">The range we’re building</p>
+      <ul class="range">
+        <li><h3>Pulse Start</h3><b>Breakfast range</b><p>Ragi malt, multigrain breakfast mixes, millet porridge and instant dosa mixes.</p></li>
+        <li><h3>Pulse Meals</h3><b>Everyday foods</b><p>Millet khichdi mixes, quick upma, millet pongal and ready-to-cook meal mixes.</p></li>
+        <li><h3>Pulse Bites</h3><b>Smart snacking</b><p>Millet snacks, roasted pulse mixes, energy bites and traditional nutritious snacks.</p></li>
+        <li><h3>Pulse Pantry</h3><b>Everyday essentials</b><p>Millet flours, multigrain blends, pulse powders and cooking ingredients.</p></li>
+        <li><h3>Pulse Plus</h3><b>Nutrition range</b><p>Specially formulated, micronutrient-fortified products with clearly defined nutritional benefits.</p></li>
+      </ul>
+    </div>
+  </section>
+  <section id="fortification">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Why fortification?</h2>
+        <p>Malnutrition is not only about too little food. It also comes from poor dietary quality, too little variety and limited access to nutrient-dense foods. Iron, zinc and other essential micronutrients affect growth, immunity and development.</p>
+      </div>
+      <dl class="stats">
+        <div><dt>of children aged 6–59 months are anaemic</dt><dd>67.1%</dd></div>
+        <div><dt>of women aged 15–49 are anaemic</dt><dd>57.0%</dd></div>
+        <div><dt>of pregnant women aged 15–49 are anaemic</dt><dd>52.2%</dd></div>
+      </dl>
+      <p class="source">India, National Family Health Survey (NFHS-5), 2019–21.</p>
+      <div class="intro approach">
+        <h3>Tradition, transformed by science</h3>
+        <p>We start with traditional techniques such as malting, germination and blending. Then, with carefully selected ingredients and micronutrient fortification, we aim to improve the nutritional quality of everyday diets, alongside a varied, balanced diet.</p>
+      </div>
+    </div>
+  </section>
   <section id="about">
     <div class="wrap">
       <h2>About us</h2>
-      <div class="about">
-        <div><h3>Our mission</h3>
-          <ul><li>Reducing malnutrition</li><li>Social behaviour change</li><li>Nutrition equity</li></ul>
+      <div class="mission">
+        <h3 id="mission-title"><span>Our</span> mission</h3>
+        <div class="tabs" role="tablist" aria-labelledby="mission-title">
+          <button type="button" role="tab" id="tab-malnutrition" aria-controls="malnutrition" aria-selected="true">Reducing malnutrition</button>
+          <button type="button" role="tab" id="tab-behaviour" aria-controls="behaviour" aria-selected="false" tabindex="-1">Social behaviour change</button>
+          <button type="button" role="tab" id="tab-equity" aria-controls="equity" aria-selected="false" tabindex="-1">Nutrition equity</button>
         </div>
-        <div><h3>Founder</h3><p>Coming soon.</p></div>
+        <!-- To use a photo, replace a figure's <svg> with <img src="assets/your-photo.webp" alt="">. -->
+        <div class="panel" role="tabpanel" id="malnutrition" aria-labelledby="tab-malnutrition">
+          <p>A full plate can still be short on iron, iodine and vitamins. We want everyday food to do more, by adding the nutrients that are missing to the meals people already eat.</p>
+          <figure>
+            <svg viewBox="0 0 700 490" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path fill="#6f8547" d="M0 0h700v490H0z"/><circle cx="350" cy="215" r="185" fill="#839a58"/>
+              <g fill="none" stroke="#ffedda" stroke-width="9" stroke-linecap="round"><path d="M285 112c-20-24 20-38 0-64M350 100c-20-24 20-38 0-64M415 112c-20-24 20-38 0-64"/></g>
+              <path fill="#fff6e9" d="M205 205c15-48 75-70 145-70s130 22 145 70z"/>
+              <g fill="#e9a365"><circle cx="280" cy="180" r="13"/><circle cx="345" cy="160" r="13"/><circle cx="420" cy="178" r="13"/></g>
+              <g fill="#415420"><path d="M300 165q22-28 44-4-24 18-44 4zM372 188q20-30 46-8-22 22-46 8z"/></g>
+              <path fill="#b5521b" d="M170 205h360c0 92-62 150-125 160H295c-63-10-125-68-125-160z"/><path fill="#cf7137" d="M170 205h360l-3 28H173z"/><path fill="#93400f" d="M288 362h124v18H288z"/>
+              <path fill="#415420" d="M0 380h700v110H0z"/>
+            </svg>
+            <figcaption>Reducing malnutrition</figcaption>
+          </figure>
+        </div>
+        <div class="panel" role="tabpanel" id="behaviour" aria-labelledby="tab-behaviour" hidden>
+          <p>Better nutrition lasts when it becomes a habit. We want to help families understand what is in their food, and make the healthier choice feel familiar, easy and worth repeating.</p>
+          <figure>
+            <svg viewBox="0 0 700 490" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <path fill="#e9a365" d="M0 0h700v490H0z"/>
+              <path fill="#fff6e9" d="M140 50h190a34 34 0 0 1 34 34v76a34 34 0 0 1-34 34h-85l-40 36v-36h-65a34 34 0 0 1-34-34V84a34 34 0 0 1 34-34z"/>
+              <path fill="#415420" d="M430 80h130a34 34 0 0 1 34 34v66a34 34 0 0 1-34 34h-35v34l-40-34h-55a34 34 0 0 1-34-34v-66a34 34 0 0 1 34-34z"/>
+              <path fill="#b5521b" d="M178 118h114c0 34-24 52-40 52h-34c-16 0-40-18-40-52z"/><path fill="#6f8547" d="M206 110q26-44 58 0z"/>
+              <path fill="none" stroke="#ffddbb" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" d="M462 148l24 24 46-48"/>
+              <circle cx="205" cy="305" r="50" fill="#7a4526"/><path fill="#b5521b" d="M95 490c0-82 48-125 110-125s110 43 110 125z"/>
+              <circle cx="350" cy="352" r="38" fill="#8f5632"/><path fill="#fff6e9" d="M270 490c0-58 34-92 80-92s80 34 80 92z"/>
+              <circle cx="495" cy="315" r="50" fill="#6a3a1f"/><path fill="#415420" d="M385 490c0-78 48-117 110-117s110 39 110 117z"/>
+            </svg>
+            <figcaption>Social behaviour change</figcaption>
+          </figure>
+        </div>
+        <div class="panel" role="tabpanel" id="equity" aria-labelledby="tab-equity" hidden>
+          <p>Good nutrition should not depend on what you earn or where you live. We want nourishing food to be affordable and within reach for every household.</p>
+          <figure>
+            <svg viewBox="0 0 700 490" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><g id="plate"><circle r="88" fill="#fff6e9"/><circle r="64" fill="#ffddbb"/><path fill="#6f8547" d="M0 0V-54A54 54 0 0 1 46.8 27z"/><path fill="#e9a365" d="M0 0L46.8 27A54 54 0 0 1-46.8 27z"/><path fill="#fffcf7" d="M0 0L-46.8 27A54 54 0 0 1 0-54z"/></g></defs>
+              <path fill="#b5521b" d="M0 0h700v490H0z"/><path fill="#c9662c" d="M0 85h700v230H0z"/>
+              <use href="#plate" x="130" y="200"/><use href="#plate" x="350" y="200"/><use href="#plate" x="570" y="200"/>
+            </svg>
+            <figcaption>Nutrition equity</figcaption>
+          </figure>
+        </div>
       </div>
+      <div class="founder"><h3>Founder</h3><p>Coming soon.</p></div>
+    </div>
+  </section>
+  <section id="contact">
+    <div class="wrap contact">
+      <div>
+        <p class="label">Get in touch</p>
+        <h2>What’s on your breakfast table?</h2>
+        <p>Tell us what you cook, ask for launch news or propose a pilot. We’d like to hear from families, farmers, nutrition professionals and community organisations.</p>
+        <p><a class="email" href="mailto:uppinkashamma@gmail.com">uppinkashamma@gmail.com</a></p>
+      </div>
+      <form id="contact-form" novalidate>
+        <label>Your name <input name="name" required autocomplete="name"></label>
+        <label>Email <input name="email" type="email" required autocomplete="email"></label>
+        <label>I am a
+          <select name="who">
+            <option>Parent or caregiver</option>
+            <option>Paediatrician or health worker</option>
+            <option>Pharmacy or retailer</option>
+            <option>NGO or programme partner</option>
+            <option>Farmer or FPO</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Message (optional) <textarea name="msg" rows="4"></textarea></label>
+        <button class="cta" type="submit">Send by email</button>
+        <p id="form-status" role="status">This opens your email app with the message ready to send.</p>
+      </form>
     </div>
   </section>
 </main>
 <script>
-const menu=document.querySelector('button'),nav=document.querySelector('nav');
+const menu=document.querySelector('.menu'),nav=document.querySelector('nav');
 function toggleMenu(open){
   nav.classList.toggle('open',open);
   menu.setAttribute('aria-expanded',String(open));
-  menu.textContent=open?'Close':'Menu';
+
 }
 menu.onclick=()=>toggleMenu(!nav.classList.contains('open'));
 document.addEventListener('click',event=>{if(!menu.contains(event.target))toggleMenu(false)});
@@ -108,6 +266,40 @@ function currentSection(){
 }
 window.addEventListener('hashchange',currentSection);
 currentSection();
+
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function selectTab(selected){
+  for(const tab of tabs){
+    const active=tab===selected;
+    tab.setAttribute('aria-selected',String(active));
+    tab.tabIndex=active?0:-1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden=!active;
+  }
+}
+tabs.forEach((tab,index)=>{
+  tab.onclick=()=>selectTab(tab);
+  tab.onkeydown=event=>{
+    const step={ArrowRight:1,ArrowLeft:-1}[event.key];
+    if(!step)return;
+    event.preventDefault();
+    const next=tabs[(index+step+tabs.length)%tabs.length];
+    selectTab(next);
+    next.focus();
+  };
+});
+
+document.getElementById('contact-form').addEventListener('submit',event=>{
+  event.preventDefault();
+  const {name,email,who,msg}=Object.fromEntries(new FormData(event.target));
+  const status=document.getElementById('form-status');
+  if(!name.trim()||!/^\S+@\S+\.\S+$/.test(email.trim())){
+    status.textContent='Enter your name and a valid email address, then send again.';
+    return;
+  }
+  const body=`Name: ${name}\nEmail: ${email}\nI am a: ${who}\n\n${msg}`;
+  location.href=`mailto:uppinkashamma@gmail.com?subject=${encodeURIComponent('Urban Pulse enquiry')}&body=${encodeURIComponent(body)}`;
+  status.textContent='Your email app should now be open. Press send there to finish.';
+});
 </script>
 </body>
 </html>
